@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-17T00:00:00Z",
+  "concerts": [
+    {
+      "id": "tokyo-2027-001",
+      "artist": "範例藝人 A",
+      "title": "2027 Tokyo Arena Tour",
+      "city": "東京",
+      "venue": "有明體育館",
+      "date": "2027-02-14",
+      "genre": "J-Pop",
+      "ticketUrl": "https://example.com"
+    }
+  ]
+}
