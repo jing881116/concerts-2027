@@ -1,0 +1,18 @@
+async function loadOfficialConcerts() {
+  try {
+    // 加上時間戳記參數避免瀏覽器讀到舊快取
+    const res = await fetch(`./data/concerts-2027.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error('無法載入演唱會資料');
+    const payload = await res.json();
+
+    console.log('資料最後更新時間：', payload.updatedAt);
+    const officialConcerts = payload.concerts || [];
+
+    // TODO: 將 officialConcerts 傳入您原本的渲染函式（例如 renderConcerts(officialConcerts)）
+    // 使用者的收藏 ID 可繼續存在 localStorage 中，不會被自動更新覆蓋
+  } catch (err) {
+    console.error('載入失敗：', err);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadOfficialConcerts);
